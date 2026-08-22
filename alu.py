@@ -1,9 +1,3 @@
-"""
-FASE 3 - Capa de Aritmética Lógica (ALU).
-
-Simula las compuertas de una Unidad Aritmético Lógica recorriendo dos cadenas
-binarias bit a bit y aplicando las tablas de verdad escritas a mano.
-"""
 
 from conversiones import (ErrorConversion, TAMANOS_PALABRA, NOMBRES_PALABRA,
                           a_decimal, desde_decimal, limpiar_entrada,

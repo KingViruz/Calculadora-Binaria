@@ -1,10 +1,3 @@
-"""
-Servidor web de la Calculadora de Conversiones y Arquitectura Digital.
-
-Usa únicamente la librería estándar de Python (http.server), por lo que no
-requiere instalar dependencias. Ejecutar con:  python3 servidor.py
-"""
-
 import json
 import os
 import threading

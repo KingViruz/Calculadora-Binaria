@@ -1,15 +1,7 @@
-"""
-Núcleo de conversión entre sistemas numéricos.
 
-REGLA DEL PROYECTO: prohibido usar int(cadena, base), bin(), oct(), hex()
-o format(). Todo se resuelve con aritmética manual:
-  - Cualquier base -> Decimal : teorema fundamental de la numeración.
-  - Decimal -> Cualquier base : método de divisiones sucesivas.
-  - Hexadecimal               : mapeo manual de símbolos (10..15 -> A..F).
-"""
 
 # --------------------------------------------------------------------------
-# MAPEO MANUAL DE SÍMBOLOS  (residuo -> carácter  y  carácter -> valor)
+# MAPEO MANUAL DE SIMBOLOS  (residuo -> caracter  y  caracter -> valor)
 # --------------------------------------------------------------------------
 MAPA_SIMBOLOS = ['0', '1', '2', '3', '4', '5', '6', '7',
                  '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
@@ -39,7 +31,7 @@ class ErrorConversion(Exception):
 
 
 # --------------------------------------------------------------------------
-# UTILIDADES ARITMÉTICAS MANUALES
+# UTILIDADES ARITMETICAS MANUALES
 # --------------------------------------------------------------------------
 def potencia(base, exponente):
     """base ** exponente calculado con multiplicaciones sucesivas."""
