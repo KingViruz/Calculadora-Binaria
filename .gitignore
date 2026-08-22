@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 LEEME.md
 COMO_FUNCIONA.txt
+.claude/
+.git/

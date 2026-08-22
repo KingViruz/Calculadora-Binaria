@@ -1,0 +1,15 @@
+services:
+  calculadora:
+    build: .
+    container_name: calculadora
+    restart: unless-stopped
+    environment:
+      CALC_HOST: 0.0.0.0
+      CALC_PUERTO: 8000
+    networks:
+      - cfo_network
+
+networks:
+  cfo_network:
+    external: true
+    name: cfo-expert-agent_cfo_network
