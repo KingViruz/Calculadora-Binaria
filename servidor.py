@@ -8,7 +8,8 @@ import alu
 import conversiones
 from conversiones import ErrorConversion
 
-PUERTO = 8000
+HOST = os.environ.get('CALC_HOST', '127.0.0.1')
+PUERTO = int(os.environ.get('CALC_PUERTO', '8000'))
 CARPETA_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web')
 
 TIPOS_CONTENIDO = {
@@ -111,12 +112,15 @@ class ManejadorCalculadora(BaseHTTPRequestHandler):
 
 
 def iniciar_servidor():
-    servidor = ThreadingHTTPServer(('127.0.0.1', PUERTO), ManejadorCalculadora)
-    direccion = 'http://127.0.0.1:%d' % PUERTO
+    servidor = ThreadingHTTPServer((HOST, PUERTO), ManejadorCalculadora)
+    direccion = 'http://%s:%d' % (HOST, PUERTO)
     print('Calculadora de Conversiones y Arquitectura Digital')
     print('Servidor activo en %s   (Ctrl+C para detener)' % direccion)
-    # Se abre el navegador en un hilo aparte para no retrasar el arranque.
-    threading.Timer(0.4, lambda: webbrowser.open(direccion)).start()
+    # Solo se abre el navegador local cuando corre en modo desarrollo
+    # (HOST=127.0.0.1). En un servidor remoto no tiene sentido ni entorno
+    # gráfico disponible.
+    if HOST == '127.0.0.1':
+        threading.Timer(0.4, lambda: webbrowser.open(direccion)).start()
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:
