@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora</title>
+  <link rel="icon" type="image/png" href="calculadora.png">
+  <link rel="apple-touch-icon" href="calculadora.png">
+  <link rel="stylesheet" href="estilos.css">
+  <script>
+    /* Se aplica el tema guardado antes de pintar, para evitar parpadeo. */
+    (function () {
+      var guardado = localStorage.getItem('tema');
+      if (!guardado) {
+        guardado = window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro';
+      }
+      document.documentElement.setAttribute('data-tema', guardado);
+    })();
+  </script>
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>Calculadora de Conversiones y Arquitectura Digital</h1>
+  <p>Conversión manual entre Base 2, 8, 10 y 16 · Registros de 8/16/32/64 bits · ALU lógica</p>
+  <button id="boton-tema" class="boton-tema" title="Cambiar tema">
+    <span id="icono-tema">☀️</span><span id="texto-tema">Modo claro</span>
+  </button>
+</header>
+
+<nav class="pestanas">
+  <button class="pestana activa" data-panel="panel-conversor">Conversor</button>
+  <button class="pestana" data-panel="panel-alu">ALU Lógica</button>
+  <button class="pestana" data-panel="panel-proceso">Proceso</button>
+</nav>
+
+<main>
+
+  <!-- ================= CONVERSOR ================= -->
+  <section id="panel-conversor" class="panel activo">
+
+    <div class="tarjeta">
+      <h2>1 · Módulo de Entrada de Datos</h2>
+      <div class="rejilla-entrada">
+        <label>
+          Número a procesar
+          <input type="text" id="entrada-numero" placeholder="Ej: 255, FF, 11111111" autocomplete="off" spellcheck="false">
+        </label>
+        <label>
+          Base de origen
+          <select id="entrada-base"></select>
+        </label>
+        <label>
+          Tamaño de palabra
+          <select id="entrada-bits"></select>
+        </label>
+      </div>
+      <div class="acciones">
+        <button id="boton-convertir" class="primario">Convertir</button>
+        <button id="boton-limpiar" class="secundario">Limpiar</button>
+        <span id="deteccion" class="deteccion"></span>
+      </div>
+      <div id="mensaje" class="mensaje oculto"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>2 · Panel de Registros (Salida Multibase)</h2>
+      <div class="rejilla-registros">
+        <div class="registro">
+          <span class="etiqueta">Base 2 · Binario</span>
+          <input type="text" id="salida-2" readonly>
+          <button class="copiar" data-destino="salida-2">Copiar</button>
+        </div>
+        <div class="registro">
+          <span class="etiqueta">Base 8 · Octal</span>
+          <input type="text" id="salida-8" readonly>
+          <button class="copiar" data-destino="salida-8">Copiar</button>
+        </div>
+        <div class="registro">
+          <span class="etiqueta">Base 10 · Decimal</span>
+          <input type="text" id="salida-10" readonly>
+          <button class="copiar" data-destino="salida-10">Copiar</button>
+        </div>
+        <div class="registro">
+          <span class="etiqueta">Base 16 · Hexadecimal</span>
+          <input type="text" id="salida-16" readonly>
+          <button class="copiar" data-destino="salida-16">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>3 · Mapa de Bits del Registro</h2>
+      <div id="mapa-bits" class="mapa-bits"></div>
+      <div class="metricas">
+        <div><span id="metrica-usados">–</span><small>bits ocupados</small></div>
+        <div><span id="metrica-libres">–</span><small>bits libres (padding)</small></div>
+        <div><span id="metrica-maximo">–</span><small>valor máximo del registro</small></div>
+        <div><span id="metrica-ocupacion">–</span><small>ocupación</small></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= ALU ================= -->
+  <section id="panel-alu" class="panel">
+    <div class="tarjeta">
+      <h2>Unidad Aritmético Lógica · Operaciones bit a bit</h2>
+      <div class="rejilla-entrada">
+        <label>
+          Operando A (binario)
+          <input type="text" id="alu-a" placeholder="1010" autocomplete="off" spellcheck="false">
+        </label>
+        <label>
+          Operando B (binario)
+          <input type="text" id="alu-b" placeholder="1100" autocomplete="off" spellcheck="false">
+        </label>
+        <label>
+          Compuerta
+          <select id="alu-compuerta"></select>
+        </label>
+        <label>
+          Tamaño de palabra
+          <select id="alu-bits"></select>
+        </label>
+      </div>
+      <div class="acciones">
+        <button id="boton-operar" class="primario">Ejecutar operación</button>
+      </div>
+      <div id="alu-mensaje" class="mensaje oculto"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Flujo binario resultante</h2>
+      <div id="alu-flujo" class="flujo"></div>
+      <div class="rejilla-registros" id="alu-resumen"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Tabla de verdad aplicada</h2>
+      <div id="alu-tabla"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESO ================= -->
+  <section id="panel-proceso" class="panel">
+    <div class="tarjeta">
+      <h2>Paso 1 · Origen → Base 10 (teorema fundamental de la numeración)</h2>
+      <div id="proceso-posicional"></div>
+    </div>
+    <div class="tarjeta">
+      <h2>Paso 2 · Base 10 → Base 2 (divisiones sucesivas)</h2>
+      <div id="proceso-division"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  Algoritmos implementados manualmente en Python · sin <code>int(x, base)</code>, <code>bin()</code>, <code>oct()</code> ni <code>hex()</code>
+</footer>
+
+<script src="aplicacion.js"></script>
+</body>
+</html>
